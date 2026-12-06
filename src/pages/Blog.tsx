@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react"
-import { collection, getDocs, orderBy, query, addDoc, updateDoc, deleteDoc, doc, serverTimestamp } from "firebase/firestore"
+import { collection, getDocs, orderBy, query, addDoc, updateDoc, deleteDoc, doc, serverTimestamp, type Timestamp } from "firebase/firestore"
 import ReactMarkdown from "react-markdown"
 import MDEditor from '@uiw/react-md-editor'
 import '@uiw/react-md-editor/markdown-editor.css'
@@ -10,7 +10,7 @@ type Blog = {
   id: string
   title: string
   content: string
-  updatedAt?: any
+  updatedAt?: Timestamp
 }
 
 export default function Blog() {

@@ -41,9 +41,10 @@ export default function StoryDetail() {
     return fm<Partial<Story>>(raw);
   }, [raw]);
 
-  const displayDate = (data as any)?.date
-    ? new Date((data as any).date).toLocaleDateString()
-    : undefined;
+  // Front matter may carry a date that the Story type lacks; YAML
+  // parses an unquoted date as a Date object.
+  const { date } = data as { date?: string | Date };
+  const displayDate = date ? new Date(date).toLocaleDateString() : undefined;
 
   const baseUrl = import.meta.env.BASE_URL;
 
@@ -88,12 +89,12 @@ export default function StoryDetail() {
           <ReactMarkdown
             remarkPlugins={[remarkGfm]}
             components={{
-              img: ({ node, ...props }) => {
+              img: ({ src, alt, title }) => {
                 // Prepend BASE_URL to all Markdown image paths
-                const src = props.src
-                  ? `${baseUrl}${props.src.replace(/^\/+/, "")}`
+                const fullSrc = src
+                  ? `${baseUrl}${src.replace(/^\/+/, "")}`
                   : undefined;
-                return <img {...props} src={src} />;
+                return <img src={fullSrc} alt={alt} title={title} />;
               },
             }}
           >

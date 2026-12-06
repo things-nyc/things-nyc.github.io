@@ -40,7 +40,7 @@ export default function Repos() {
         }
         const data: GitHubRepoData = await response.json();
         return { ...repo, githubData: data, loading: false };
-      } catch (error) {
+      } catch {
         return { ...repo, loading: false, error: 'Failed to load data' };
       }
     };
